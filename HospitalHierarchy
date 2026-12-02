@@ -1,0 +1,29 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class HospitalHierarchy  {
+   public HospitalHierarchy() {
+   }
+
+   static void display(Node var0) {
+      if (var0 != null) {
+         System.out.println(var0.name);
+
+         for(Node var1 = var0.firstChild; var1 != null; var1 = var1.nextSibling) {
+            display(var1);
+         }
+
+      }
+   }
+
+   public static void main(String[] var0) {
+      Node var1 = new Node("Hospital");
+      Node var2 = new Node("Cardiology");
+      Node var3 = new Node("Neurology");
+      Node var4 = new Node("Orthopedics");
+      Node var5 = new Node("Emergency");
+      var1.firstChild = var2;
+      var2.nextSibling = var3;
+      var3.nextSibling = var4;
+      var4.nextSibling = var5;
+      display(var1);
+   }
+}
